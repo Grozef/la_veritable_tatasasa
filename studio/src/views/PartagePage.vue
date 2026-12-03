@@ -234,6 +234,9 @@ const dateCourte = (iso: string) => new Date(iso).toLocaleDateString('fr-FR')
               fait foi dans l'historique.
             </ion-note>
 
+            <!-- Cle par index, voulue : SocialPost n'expose pas d'id, et reseau + postedAt
+                 (a la seconde, renvoi possible apres une reponse perdue) peut se repeter.
+                 Liste en lecture seule, sans etat par ligne. -->
             <ion-list v-if="partages.length">
               <ion-item v-for="(partage, index) in partages" :key="index">
                 <ion-label>

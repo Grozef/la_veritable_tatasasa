@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera'
+import { CameraSource } from '@capacitor/camera'
 import { IonButton, IonNote, IonSpinner } from '@ionic/vue'
 import { decoder } from '@/composables/useToile'
+import { prendrePhoto } from '@/services/photo'
 import { useCapture } from '@/stores/capture'
 
 const emit = defineEmits<{ suivant: [] }>()
@@ -15,38 +16,16 @@ const entree = ref<HTMLInputElement | null>(null)
 /** Galerie du greffon en echec : le selecteur de fichiers est propose, jamais ouvert d'office. */
 const galerieEchouee = ref<string | null>(null)
 
-/**
- * Message de rejet de `@capacitor/camera` 8 quand l'artiste ferme l'appareil ou la
- * galerie sans rien choisir (LegacyCameraFlow.java `USER_CANCELLED`, et web.js sur
- * l'evenement `cancel` du selecteur). Ce n'est pas une panne : on ne dit rien.
- */
-const ANNULATION = 'User cancelled photos app'
-
 async function prendre(source: CameraSource): Promise<void> {
   erreur.value = null
   galerieEchouee.value = null
 
+  let photo: Blob | null
+
   try {
-    const photo = await Camera.getPhoto({
-      resultType: CameraResultType.Uri,
-      source,
-      quality: 92,
-      // Pas de recadrage par l'appareil : le redressement se fait a l'ecran suivant, sur
-      // les quatre coins de la feuille, et un rognage prealable jetterait ces coins.
-      allowEditing: false,
-    })
-
-    if (!photo.webPath) {
-      throw new Error("L'appareil n'a rien rendu")
-    }
-
-    await charger(await (await fetch(photo.webPath)).blob())
+    photo = await prendrePhoto(source)
   } catch (cause) {
     const message = (cause as Error).message
-
-    if (message === ANNULATION) {
-      return
-    }
 
     if (source === CameraSource.Photos) {
       // Ouvrir le selecteur ici, sans geste de l'artiste, serait une surprise (et le
@@ -59,6 +38,13 @@ async function prendre(source: CameraSource): Promise<void> {
     // Appareil sans camera, ou camera refusee : l'artiste passe par une photo existante,
     // que le message lui indique.
     erreur.value = message
+
+    return
+  }
+
+  // null : l'artiste a ferme l'appareil ou la galerie sans rien choisir, on ne dit rien.
+  if (photo) {
+    await charger(photo)
   }
 }
 
