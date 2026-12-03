@@ -10,6 +10,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -42,7 +43,7 @@ class UploadDimensionsTest extends TestCase
         ];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('tropGrandes')]
+    #[DataProvider('tropGrandes')]
     public function test_une_image_trop_grande_est_refusee_avant_decodage(int $largeur, int $hauteur): void
     {
         Storage::fake('public');
