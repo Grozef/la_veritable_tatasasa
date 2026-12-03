@@ -34,31 +34,63 @@ const nomsSelectionnes = () =>
 
 <template>
   <section>
-    <h1 class="lecteur-seul">Carnet d'aquarelles</h1>
+    <h1 class="lecteur-seul">
+      Carnet d'aquarelles
+    </h1>
 
     <!-- Region live presente des le premier rendu : une region creee avec son texte
          n'est pas annoncee. Seul son contenu change au fil des filtres. -->
-    <p class="etat annonce" aria-live="polite"><template v-if="regionPrete && !chargement && !erreur && selection.length > 0">{{ filtrees.length }} œuvre{{ filtrees.length > 1 ? 's' : '' }} en {{ nomsSelectionnes() }}</template></p>
+    <p
+      class="etat annonce"
+      aria-live="polite"
+    >
+      <template v-if="regionPrete && !chargement && !erreur && selection.length > 0">
+        {{ filtrees.length }} œuvre{{ filtrees.length > 1 ? 's' : '' }} en {{ nomsSelectionnes() }}
+      </template>
+    </p>
 
-    <p v-if="chargement" class="etat reserve">Ouverture du carnet…</p>
+    <p
+      v-if="chargement"
+      class="etat reserve"
+    >
+      Ouverture du carnet…
+    </p>
 
-    <p v-else-if="erreur" class="etat reserve" role="alert">
+    <p
+      v-else-if="erreur"
+      class="etat reserve"
+      role="alert"
+    >
       Le carnet n'a pas pu s'ouvrir.
-      <button type="button" @click="store.charger()">Réessayer</button>
+      <button
+        type="button"
+        @click="store.charger()"
+      >
+        Réessayer
+      </button>
     </p>
 
     <template v-else>
       <!-- Sans pigment choisi, un carnet vide n'a rien a retirer : la consigne serait impossible. -->
-      <p v-if="filtrees.length === 0 && selection.length === 0" class="etat">
+      <p
+        v-if="filtrees.length === 0 && selection.length === 0"
+        class="etat"
+      >
         Le carnet est encore vide.
       </p>
 
-      <p v-else-if="filtrees.length === 0" class="etat">
+      <p
+        v-else-if="filtrees.length === 0"
+        class="etat"
+      >
         Aucune œuvre ne porte tous ces pigments à la fois. Retirez-en un, ou revenez à tout
         le carnet.
       </p>
 
-      <CarnetGrid v-else :works="filtrees" />
+      <CarnetGrid
+        v-else
+        :works="filtrees"
+      />
     </template>
   </section>
 </template>

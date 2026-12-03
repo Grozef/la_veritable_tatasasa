@@ -233,7 +233,10 @@ function clavier(event: KeyboardEvent): void {
 </script>
 
 <template>
-  <article v-if="work" class="oeuvre">
+  <article
+    v-if="work"
+    class="oeuvre"
+  >
     <div
       class="cadre"
       :class="{ agrandi: echelle > 1 }"
@@ -260,7 +263,7 @@ function clavier(event: KeyboardEvent): void {
           type="image/avif"
           :srcset="hdAvif ?? media.sources.avif"
           :sizes="hd ? undefined : '(min-width: 70rem) 65vw, 100vw'"
-        />
+        >
         <img
           :src="hd ? hd.webp : media.sources.webp.split(', ')[0]?.split(' ')[0]"
           :srcset="hd ? hd.webp : media.sources.webp"
@@ -270,19 +273,31 @@ function clavier(event: KeyboardEvent): void {
           :alt="`${work.title}, ${work.year}`"
           :style="[transformation, { viewTransitionName: `oeuvre-${work.slug}` }]"
           @error="hdIndisponible"
-        />
+        >
       </picture>
-      <p v-else class="etat">Les dérivées de cette image ne sont pas encore prêtes.</p>
+      <p
+        v-else
+        class="etat"
+      >
+        Les dérivées de cette image ne sont pas encore prêtes.
+      </p>
     </div>
 
     <!-- Visible des que le cadre a le focus clavier : la touche doit se trouver sans
          avoir a la deviner. -->
-    <p v-if="media?.sources" id="consigne-zoom" class="aide consigne">
+    <p
+      v-if="media?.sources"
+      id="consigne-zoom"
+      class="aide consigne"
+    >
       Touches + et − pour agrandir, flèches pour se déplacer, 0 pour revenir au cadre.
     </p>
 
     <!-- Le geste de retour depend du pointeur : au doigt, le double-clic n'existe pas. -->
-    <p v-if="echelle > 1" class="aide">
+    <p
+      v-if="echelle > 1"
+      class="aide"
+    >
       Échelle {{ echelleLue }}× —
       <span class="geste-souris">double-clic pour recadrer</span>
       <span class="geste-doigts">resserrez deux doigts pour recadrer</span>
@@ -314,16 +329,28 @@ function clavier(event: KeyboardEvent): void {
         </template>
       </dl>
 
-      <p v-if="work.notes" class="note">{{ work.notes }}</p>
+      <p
+        v-if="work.notes"
+        class="note"
+      >
+        {{ work.notes }}
+      </p>
 
       <!-- Un nuancier vide est un resultat legitime (feuille vierge, lavis qu'aucun tube
            n'approche) : pas de titre au-dessus d'une liste vide. -->
       <template v-if="work.pigments.length">
         <h2>Pigments</h2>
         <ul class="pigments">
-          <li v-for="pigment in work.pigments" :key="pigment.slug">
+          <li
+            v-for="pigment in work.pigments"
+            :key="pigment.slug"
+          >
             <RouterLink :to="{ name: 'pigment', params: { slug: pigment.slug } }">
-              <span class="pastille" :style="{ backgroundColor: pigment.hex }" aria-hidden="true" />
+              <span
+                class="pastille"
+                :style="{ backgroundColor: pigment.hex }"
+                aria-hidden="true"
+              />
               {{ pigment.name }}
               <span class="part">{{ Math.round(pigment.weight * 100) }}&nbsp;% de la surface peinte</span>
             </RouterLink>
@@ -333,18 +360,38 @@ function clavier(event: KeyboardEvent): void {
     </div>
   </article>
 
-  <p v-else-if="store.chargement" class="etat reserve">Ouverture de l'œuvre…</p>
+  <p
+    v-else-if="store.chargement"
+    class="etat reserve"
+  >
+    Ouverture de l'œuvre…
+  </p>
 
-  <div v-else-if="store.erreur" class="etat reserve">
-    <h1 class="lecteur-seul">Œuvre indisponible</h1>
+  <div
+    v-else-if="store.erreur"
+    class="etat reserve"
+  >
+    <h1 class="lecteur-seul">
+      Œuvre indisponible
+    </h1>
     <p role="alert">
       Le carnet n'a pas pu s'ouvrir.
-      <button type="button" @click="store.charger()">Réessayer</button>
+      <button
+        type="button"
+        @click="store.charger()"
+      >
+        Réessayer
+      </button>
     </p>
   </div>
 
-  <div v-else class="etat reserve">
-    <h1 class="lecteur-seul">Œuvre introuvable</h1>
+  <div
+    v-else
+    class="etat reserve"
+  >
+    <h1 class="lecteur-seul">
+      Œuvre introuvable
+    </h1>
     <p>
       Cette œuvre n'est pas au carnet. <RouterLink :to="{ name: 'carnet' }">Y revenir</RouterLink>
     </p>

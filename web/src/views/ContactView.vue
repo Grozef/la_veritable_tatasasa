@@ -10,7 +10,9 @@
   <section class="page">
     <h1>Écrire à l'atelier</h1>
 
-    <p class="a-fournir">[Adresse de contact à fournir par l'artiste.]</p>
+    <p class="a-fournir">
+      [Adresse de contact à fournir par l'artiste.]
+    </p>
 
     <p>
       Pour une œuvre en particulier, indiquez son titre et son année&nbsp;: ils figurent sous

@@ -42,7 +42,10 @@ const principal = (work: Work) =>
 
 <template>
   <ul class="carnet">
-    <li v-for="(work, rang) in works" :key="work.slug">
+    <li
+      v-for="(work, rang) in works"
+      :key="work.slug"
+    >
       <RouterLink :to="{ name: 'oeuvre', params: { slug: work.slug } }">
         <ImageOeuvre
           :media="principal(work)"
@@ -58,7 +61,12 @@ const principal = (work: Work) =>
         </span>
       </RouterLink>
 
-      <p v-if="work.notes" class="note">{{ work.notes }}</p>
+      <p
+        v-if="work.notes"
+        class="note"
+      >
+        {{ work.notes }}
+      </p>
     </li>
   </ul>
 </template>

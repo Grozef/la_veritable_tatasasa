@@ -42,27 +42,53 @@ useTitre(
       Tant que le nuancier n'est pas charge, l'absence de pigment n'est pas une
       information : l'annoncer afficherait un dementi faux a tout visiteur lent.
     -->
-    <p v-if="chargement" class="etat reserve">Ouverture du nuancier…</p>
+    <p
+      v-if="chargement"
+      class="etat reserve"
+    >
+      Ouverture du nuancier…
+    </p>
 
     <header v-else-if="pigment">
-      <span class="pastille" :style="{ backgroundColor: pigment.hex }" aria-hidden="true" />
+      <span
+        class="pastille"
+        :style="{ backgroundColor: pigment.hex }"
+        aria-hidden="true"
+      />
       <div class="intitule">
         <h1>{{ pigment.name }}</h1>
-        <p v-if="pigment.brand">{{ pigment.brand }}</p>
+        <p v-if="pigment.brand">
+          {{ pigment.brand }}
+        </p>
         <p>{{ filtrees.length }} œuvre{{ filtrees.length > 1 ? 's' : '' }} au carnet</p>
       </div>
     </header>
 
-    <div v-else-if="erreur" class="etat reserve">
-      <h1 class="lecteur-seul">Pigment indisponible</h1>
+    <div
+      v-else-if="erreur"
+      class="etat reserve"
+    >
+      <h1 class="lecteur-seul">
+        Pigment indisponible
+      </h1>
       <p role="alert">
         Le nuancier n'a pas pu s'ouvrir.
-        <button type="button" @click="store.charger()">Réessayer</button>
+        <button
+          type="button"
+          @click="store.charger()"
+        >
+          Réessayer
+        </button>
       </p>
     </div>
 
-    <div v-else class="etat reserve">
-      <h1 class="lecteur-seul">Pigment introuvable</h1>
+    <div
+      v-else
+      class="etat reserve"
+    >
+      <h1 class="lecteur-seul">
+        Pigment introuvable
+      </h1>
       <p>Ce pigment n'est porté par aucune œuvre publiée.</p>
     </div>
 

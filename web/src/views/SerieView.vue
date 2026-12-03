@@ -89,29 +89,56 @@ useTitre(
   <section v-if="serie">
     <header>
       <h1>{{ serie.title }}</h1>
-      <p class="annee">{{ serie.year }}</p>
-      <p v-if="serie.notes" class="note">{{ serie.notes }}</p>
+      <p class="annee">
+        {{ serie.year }}
+      </p>
+      <p
+        v-if="serie.notes"
+        class="note"
+      >
+        {{ serie.notes }}
+      </p>
     </header>
 
     <CarnetGrid :works="serie.works ?? []" />
   </section>
 
-  <div v-else-if="echec === 'introuvable'" class="etat reserve">
-    <h1 class="lecteur-seul">Série introuvable</h1>
+  <div
+    v-else-if="echec === 'introuvable'"
+    class="etat reserve"
+  >
+    <h1 class="lecteur-seul">
+      Série introuvable
+    </h1>
     <p>
       Cette série n'est pas au carnet. <RouterLink :to="{ name: 'carnet' }">Y revenir</RouterLink>
     </p>
   </div>
 
-  <div v-else-if="echec" class="etat reserve">
-    <h1 class="lecteur-seul">Série indisponible</h1>
+  <div
+    v-else-if="echec"
+    class="etat reserve"
+  >
+    <h1 class="lecteur-seul">
+      Série indisponible
+    </h1>
     <p role="alert">
       La série n'a pas pu s'ouvrir.
-      <button type="button" @click="reessayer">Réessayer</button>
+      <button
+        type="button"
+        @click="reessayer"
+      >
+        Réessayer
+      </button>
     </p>
   </div>
 
-  <p v-else class="etat reserve">Ouverture de la série…</p>
+  <p
+    v-else
+    class="etat reserve"
+  >
+    Ouverture de la série…
+  </p>
 </template>
 
 <style scoped>

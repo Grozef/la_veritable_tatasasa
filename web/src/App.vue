@@ -6,11 +6,17 @@ import NuancierPigments from '@/components/NuancierPigments.vue'
 <template>
   <GrainPapier />
 
-  <a class="saut-contenu" href="#contenu">Aller au contenu</a>
+  <a
+    class="saut-contenu"
+    href="#contenu"
+  >Aller au contenu</a>
 
   <div class="feuille">
     <header class="entete">
-      <RouterLink :to="{ name: 'carnet' }" class="enseigne">La veritable Tatasasa</RouterLink>
+      <RouterLink
+        :to="{ name: 'carnet' }"
+        class="enseigne"
+      >La veritable Tatasasa</RouterLink>
 
       <nav aria-label="Pages">
         <RouterLink :to="{ name: 'a-propos' }">L'atelier</RouterLink>

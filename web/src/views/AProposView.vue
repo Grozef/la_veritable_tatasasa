@@ -10,7 +10,9 @@
   <section class="page">
     <h1>L'atelier</h1>
 
-    <p class="a-fournir">[Texte de présentation à fournir par l'artiste.]</p>
+    <p class="a-fournir">
+      [Texte de présentation à fournir par l'artiste.]
+    </p>
 
     <h2>La technique</h2>
     <p class="a-fournir">

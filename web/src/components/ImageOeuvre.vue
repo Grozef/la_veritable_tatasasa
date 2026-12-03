@@ -36,7 +36,11 @@ const fond = computed(() => props.media?.lqipHex ?? 'var(--papier-ombre)')
     :style="{ aspectRatio: proportions, backgroundColor: fond, viewTransitionName: transitionName }"
   >
     <template v-if="media?.sources">
-      <source type="image/avif" :srcset="media.sources.avif" :sizes="sizes" />
+      <source
+        type="image/avif"
+        :srcset="media.sources.avif"
+        :sizes="sizes"
+      >
       <img
         :src="repli"
         :srcset="media.sources.webp"
@@ -47,7 +51,7 @@ const fond = computed(() => props.media?.lqipHex ?? 'var(--papier-ombre)')
         :loading="prioritaire ? 'eager' : 'lazy'"
         :fetchpriority="prioritaire ? 'high' : undefined"
         decoding="async"
-      />
+      >
     </template>
   </picture>
 </template>

@@ -133,21 +133,33 @@ function filtrer(slug: string): void {
 </script>
 
 <template>
-  <nav ref="bande" class="nuancier" :class="{ collante }" aria-label="Filtrer par pigment">
+  <nav
+    ref="bande"
+    class="nuancier"
+    :class="{ collante }"
+    aria-label="Filtrer par pigment"
+  >
     <ul
       ref="liste"
       :class="{ 'suite-gauche': suiteAGauche, 'suite-droite': suiteADroite, attente: pigments.length === 0 }"
       @scroll.passive="mesurer"
       @focusin="focusDansLaListe"
     >
-      <li v-for="pigment in pigments" :key="pigment.slug">
+      <li
+        v-for="pigment in pigments"
+        :key="pigment.slug"
+      >
         <button
           type="button"
           :data-slug="pigment.slug"
           :aria-pressed="store.estSelectionne(pigment.slug)"
           @click="filtrer(pigment.slug)"
         >
-          <span class="pastille" :style="{ backgroundColor: pigment.hex }" aria-hidden="true" />
+          <span
+            class="pastille"
+            :style="{ backgroundColor: pigment.hex }"
+            aria-hidden="true"
+          />
           <span class="nom">{{ pigment.name }}</span>
         </button>
       </li>
