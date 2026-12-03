@@ -7,3 +7,8 @@ documentation_claude/
 .env
 # Demos de refonte : hors application, comme le depot designs/ du portfolio
 designs/
+
+# Claude context files
+docs/documentation_claude/SESSION.md
+docs/documentation_claude/CONTEXT.md
+docs/documentation_claude/DECISIONS.md
