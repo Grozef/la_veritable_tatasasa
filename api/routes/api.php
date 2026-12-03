@@ -10,11 +10,14 @@ use Illuminate\Support\Facades\Route;
 /*
  * Portfolio public — aucune authentification, lecture seule.
  * Le binding se fait sur le slug (attribut RouteKey des modeles).
+ * 60 lectures par minute et par IP : large pour un visiteur, borne un aspirateur.
  */
-Route::get('/works', [WorkController::class, 'index']);
-Route::get('/works/{work}', [WorkController::class, 'show']);
-Route::get('/pigments', [PigmentController::class, 'index']);
-Route::get('/series/{series}', [SeriesController::class, 'show']);
+Route::middleware('throttle:60,1')->group(function (): void {
+    Route::get('/works', [WorkController::class, 'index']);
+    Route::get('/works/{work}', [WorkController::class, 'show']);
+    Route::get('/pigments', [PigmentController::class, 'index']);
+    Route::get('/series/{series}', [SeriesController::class, 'show']);
+});
 
 /*
  * Atelier — l'app studio, authentifiee par token Sanctum.

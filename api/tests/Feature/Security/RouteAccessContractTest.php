@@ -47,16 +47,21 @@ class RouteAccessContractTest extends TestCase
         $this->assertTrue(collect($this->middleware($route))->contains(fn ($m) => str_contains($m, 'ThrottleRequests')), 'POST api/studio/token sans throttle');
     }
 
-    /** Constat ouvert du 2026-11-06 (item toDo) : incomplet tant qu'il existe, ECHEC des qu'il est corrige. */
+    /** Constat du 2026-11-06 corrige : chaque lecture publique est limitee a 60 par minute. */
     public function test_les_lectures_publiques_sont_limitees_en_cadence(): void
     {
-        $sansThrottle = $this->apiRoutes()
+        $limites = $this->apiRoutes()
             ->filter(fn ($r) => in_array('GET', $r->methods(), true))
             ->reject(fn ($r) => collect($this->middleware($r))->contains(fn ($m) => str_contains($m, 'Authenticate')))
-            ->reject(fn ($r) => collect($this->middleware($r))->contains(fn ($m) => str_contains($m, 'ThrottleRequests')))
-            ->map(fn ($r) => $r->uri())->values()->all();
+            ->mapWithKeys(fn ($r) => [$r->uri() => collect($this->middleware($r))->first(fn ($m) => str_contains($m, 'ThrottleRequests'))])
+            ->sortKeys()->all();
 
-        $this->assertNotSame([], $sansThrottle, 'throttle pose : retirer le marqueur, garder une assertion stricte');
-        $this->markTestIncomplete('lectures publiques sans throttle : '.implode(', ', $sansThrottle));
+        $attendu = 'Illuminate\Routing\Middleware\ThrottleRequests:60,1';
+        $this->assertSame([
+            'api/pigments' => $attendu,
+            'api/series/{series}' => $attendu,
+            'api/works' => $attendu,
+            'api/works/{work}' => $attendu,
+        ], $limites);
     }
 }
