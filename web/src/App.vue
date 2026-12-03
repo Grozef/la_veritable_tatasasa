@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import GrainPapier from '@/components/GrainPapier.vue'
-import Nuancier from '@/components/Nuancier.vue'
+import NuancierPigments from '@/components/NuancierPigments.vue'
 </script>
 
 <template>
@@ -18,7 +18,7 @@ import Nuancier from '@/components/Nuancier.vue'
       </nav>
     </header>
 
-    <Nuancier />
+    <NuancierPigments />
 
     <main id="contenu">
       <RouterView />
